@@ -1,7 +1,7 @@
 const crypto = require("crypto");
 const Task = require("../model/task");
 
-// Admin: Add Task Page
+//Add Task Page
 const getadmin = (req, res) => {
   res.render("admin/addtask", {
     title: "Add Task",
@@ -10,7 +10,7 @@ const getadmin = (req, res) => {
   });
 };
 
-// Admin: Save Task
+// Save Task
 const postadmin = (req, res) => {
   const taskID = crypto.randomUUID();
   const taskTitle = (req.body.task_title || "").trim();
@@ -60,7 +60,7 @@ const postadmin = (req, res) => {
   });
 };
 
-// Admin: Show Tasks in TABLE format
+// Show Tasks in TABLE format
 const gettasks = (req, res) => {
   Task.fetchAll((tasks) => {
     res.render("admin/tasks", {
@@ -70,7 +70,7 @@ const gettasks = (req, res) => {
   });
 };
 
-// Admin: Success Page
+// Success Page
 const submitadmin = (req, res) => {
   res.render("admin/success", {
     title: "Success Page",
@@ -98,7 +98,7 @@ const getEditTask = (req, res) => {
   });
 };
 
-// Update Task (only description, team members, and completion date)
+// Update Task 
 const postEditTask = (req, res) => {
   const tID = req.params.task_id;
   const taskDescription = (req.body.task_description || "").trim();

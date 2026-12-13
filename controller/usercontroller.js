@@ -1,6 +1,6 @@
 const Task = require("../model/task");
 
-// User: Show all tasks in card format
+// Show all tasks in card format
 exports.getTasks = (req, res) => {
   Task.fetchAll((tasks) => {
     res.render("user/tasks", {
@@ -10,7 +10,7 @@ exports.getTasks = (req, res) => {
   });
 };
 
-// User: Show single task details
+// Show single task details
 exports.viewSingleTask = (req, res) => {
   const tID = req.params.task_id;
 
