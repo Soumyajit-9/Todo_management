@@ -1,0 +1,81 @@
+<%- include('./layout/header.ejs') %>
+<body>
+    <%- include('./layout/navbar.ejs') %>
+
+    <main>
+        <section id="home" class="bg-dark text-white py-5">
+            <div class="container py-5">
+                <div class="row align-items-center">
+
+                    <!-- Left Side Content -->
+                    <div class="col-lg-6 text-center text-lg-start mb-4 mb-lg-0">
+
+                        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 mb-3">
+                            To-Do Management Application
+                        </span>
+
+                        <h1 class="display-4 fw-bold mb-3">
+                            Organize Your Team
+                            <span class="text-success">Tasks Easily</span>
+                        </h1>
+
+                        <p class="lead text-white-50 mb-4">
+                            Create, view, edit, and delete team assignments with full JSON file storage
+                            using Node.js, Express.js, and EJS.
+                        </p>
+
+                        <a href="/admin" class="btn btn-success btn-lg px-4 me-2">
+                            Add New Task
+                        </a>
+
+                        <a href="/tasks" class="btn btn-outline-light btn-lg px-4">
+                            View All Tasks
+                        </a>
+
+                    </div>
+
+                    <!-- Right Side Content -->
+                    <div class="col-lg-6">
+                        <div class="bg-secondary bg-opacity-10 border border-secondary rounded-4 p-5 text-center shadow">
+
+                            <i class="bi bi-check2-square display-1 text-success"></i>
+
+                            <h3 class="fw-bold mt-4">
+                                Track Assignments
+                            </h3>
+
+                            <p class="text-white-50 mb-0">
+                                Keep task titles unique, track team members, assignment dates,
+                                and completion dates in one place.
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="py-5 bg-light">
+            <div class="container py-4">
+
+                <!-- Section Heading -->
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold">
+                        <a href="/admin" class="text-decoration-none text-danger">
+                            Fill Up Task Details
+                        </a>
+                    </h2>
+
+                    <p class="text-muted">
+                        Add a new assignment or manage existing tasks in table view.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <%- include('./layout/footer.ejs') %>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<%- include('../layout/header.ejs') %>
+<body>
+    <%- include('../layout/navbar.ejs') %>
+    <main>
+        <section class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card shadow border-0 text-center p-4">
+                        <div class="card-body">
+
+                            <div class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success" style="font-size: 60px;"></i>
+                            </div>
+
+                            <h2 class="text-success fw-bold">Success!</h2>
+                            <h5 class="mt-3">Task Added Successfully</h5>
+                            <p class="text-muted">
+                                Your task details have been saved successfully.
+                            </p>
+
+                            <a href="/admin" class="btn btn-success mt-3">
+                                Add Another Task
+                            </a>
+                            <a href="/tasks" class="btn btn-primary mt-3">
+                                View Tasks
+                            </a>
+                            <a href="/" class="btn btn-outline-secondary mt-3">
+                                Go to Home
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('../layout/footer.ejs') %>
+</body>
+</html>

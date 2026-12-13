@@ -1,0 +1,99 @@
+<%- include('../layout/header.ejs') %>
+<body>
+    <%- include('../layout/navbar.ejs') %>
+
+    <main class="container py-5">
+        <div class="card shadow border-0">
+            <div class="card-body">
+
+                <h2 class="text-center text-primary mb-4">
+                    Edit Task
+                </h2>
+
+                <% if (errorMessage) { %>
+                    <div class="alert alert-danger" role="alert">
+                        <%= errorMessage %>
+                    </div>
+                <% } %>
+
+                <form action="/admin/update-task/<%= data.id %>" method="POST">
+
+                    <!-- Task Title (Unchanged after creation) -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Task Title</label>
+                        <input
+                            type="text"
+                            class="form-control bg-light"
+                            value="<%= data.taskTitle %>"
+                            readonly
+                        >
+                    </div>
+
+                    <!-- Assignment Date (Unchanged after creation) -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Assignment Date</label>
+                        <input
+                            type="date"
+                            class="form-control bg-light"
+                            value="<%= data.assignmentDate %>"
+                            readonly
+                        >
+                    </div>
+
+                    <!-- Task Description -->
+                    <div class="mb-3">
+                        <label for="taskDescription" class="form-label fw-semibold">Task Description</label>
+                        <textarea
+                            id="taskDescription"
+                            name="task_description"
+                            class="form-control"
+                            rows="4"
+                            required
+                        ><%= data.taskDescription %></textarea>
+                    </div>
+
+                    <!-- Number of Team Members -->
+                    <div class="mb-3">
+                        <label for="teamMembers" class="form-label fw-semibold">Number of Team Members</label>
+                        <input
+                            type="number"
+                            id="teamMembers"
+                            name="team_members"
+                            class="form-control"
+                            min="1"
+                            value="<%= data.teamMembers %>"
+                            required
+                        >
+                    </div>
+
+                    <!-- Completion Date -->
+                    <div class="mb-4">
+                        <label for="completionDate" class="form-label fw-semibold">Completion Date</label>
+                        <input
+                            type="date"
+                            id="completionDate"
+                            name="completion_date"
+                            class="form-control"
+                            value="<%= data.completionDate || '' %>"
+                            required
+                        >
+                    </div>
+
+                    <div class="text-end">
+                        <a href="/tasks" class="btn btn-secondary">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            Update Task
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </main>
+
+    <%- include('../layout/footer.ejs') %>
+</body>
+</html>

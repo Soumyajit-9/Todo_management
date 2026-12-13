@@ -1,0 +1,27 @@
+<%- include('../layout/header.ejs') %>
+<body>
+    <%- include('../layout/navbar.ejs') %>
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow border-0">
+                    <div class="card-body p-4">
+                        <h2 class="text-primary mb-3"><%= data.taskTitle %></h2>
+                        <p><strong>Description:</strong> <%= data.taskDescription %></p>
+                        <p><strong>Number of Team Members:</strong> <%= data.teamMembers %></p>
+                        <p><strong>Assignment Date:</strong> <%= data.assignmentDate %></p>
+                        <p><strong>Completion Date:</strong> <%= data.completionDate ? data.completionDate : 'Pending' %></p>
+
+                        <div class="mt-4">
+                            <a href="/user/tasks" class="btn btn-secondary">Back to Tasks</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../layout/footer.ejs') %>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<%- include('../layout/header.ejs') %>
+<body>
+    <%- include('../layout/navbar.ejs') %>
+
+    <main>
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="card border-0 shadow rounded-4 p-4">
+                            <div class="card-body">
+
+                                <!-- Form Heading -->
+                                <div class="text-center mb-4">
+                                    <h3 class="fw-bold text-success">Add New Task</h3>
+                                    <p class="text-muted">
+                                        Enter your task assignment details below.
+                                    </p>
+                                </div>
+
+                                <% if (errorMessage) { %>
+                                    <div class="alert alert-danger" role="alert">
+                                        <%= errorMessage %>
+                                    </div>
+                                <% } %>
+
+                                <form action="/formdata" method="POST">
+
+                                    <!-- Task Title -->
+                                    <div class="mb-3">
+                                        <label for="taskTitle" class="form-label fw-semibold">
+                                            Task Title
+                                        </label>
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            id="taskTitle"
+                                            name="task_title"
+                                            placeholder="Enter unique task title"
+                                            value="<%= formData && formData.taskTitle ? formData.taskTitle : '' %>"
+                                            required
+                                        >
+                                    </div>
+
+                                    <!-- Task Description -->
+                                    <div class="mb-3">
+                                        <label for="taskDescription" class="form-label fw-semibold">
+                                            Task Description
+                                        </label>
+                                        <textarea
+                                            class="form-control"
+                                            id="taskDescription"
+                                            name="task_description"
+                                            rows="4"
+                                            placeholder="Write task details..."
+                                            required
+                                        ><%= formData && formData.taskDescription ? formData.taskDescription : '' %></textarea>
+                                    </div>
+
+                                    <!-- Number of Team Members -->
+                                    <div class="mb-3">
+                                        <label for="teamMembers" class="form-label fw-semibold">
+                                            Number of Team Members
+                                        </label>
+                                        <input
+                                            type="number"
+                                            class="form-control"
+                                            id="teamMembers"
+                                            name="team_members"
+                                            placeholder="Enter number of team members"
+                                            min="1"
+                                            value="<%= formData && formData.teamMembers ? formData.teamMembers : '' %>"
+                                            required
+                                        >
+                                    </div>
+
+                                    <!-- Assignment Date -->
+                                    <div class="mb-3">
+                                        <label for="assignmentDate" class="form-label fw-semibold">
+                                            Assignment Date
+                                        </label>
+                                        <input
+                                            type="date"
+                                            class="form-control"
+                                            id="assignmentDate"
+                                            name="assignment_date"
+                                            value="<%= formData && formData.assignmentDate ? formData.assignmentDate : '' %>"
+                                            required
+                                        >
+                                    </div>
+
+                                    <!-- Completion Date -->
+                                    <div class="mb-4">
+                                        <label for="completionDate" class="form-label fw-semibold">
+                                            Completion Date
+                                        </label>
+                                        <input
+                                            type="date"
+                                            class="form-control"
+                                            id="completionDate"
+                                            name="completion_date"
+                                            value="<%= formData && formData.completionDate ? formData.completionDate : '' %>"
+                                        >
+                                    </div>
+
+                                    <!-- Buttons -->
+                                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-end">
+                                        <button type="reset" class="btn btn-outline-secondary px-4">
+                                            Reset
+                                        </button>
+                                        <button type="submit" class="btn btn-success px-4">
+                                            Submit Task
+                                        </button>
+                                    </div>
+
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('../layout/footer.ejs') %>
+</body>
+</html>

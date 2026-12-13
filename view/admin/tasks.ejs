@@ -1,0 +1,74 @@
+<%- include('../layout/header.ejs') %>
+<body>
+    <%- include('../layout/navbar.ejs') %>
+
+    <main class="container py-5">
+        <div class="card shadow border-0">
+            <div class="card-body">
+
+                <h2 class="text-center text-success mb-4">
+                    Task List
+                </h2>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Task Title</th>
+                                <th>Description</th>
+                                <th>Team Members</th>
+                                <th>Assignment Date</th>
+                                <th>Completion Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <% if (data && data.length > 0) { %>
+                                <% data.forEach((item) => { %>
+                                    <tr>
+                                        <td><%= item.taskTitle %></td>
+                                        <td><%= item.taskDescription %></td>
+                                        <td><%= item.teamMembers %></td>
+                                        <td><%= item.assignmentDate %></td>
+                                        <td><%= item.completionDate ? item.completionDate : 'Pending' %></td>
+                                        <td>
+                                            <a href="/admin/edit-task/<%= item.id %>" class="btn btn-primary btn-sm">
+                                                Edit
+                                            </a>
+
+                                            <form action="/admin/delete-task/<%= item.id %>" method="POST" style="display: inline;">
+                                                <button type="submit" class="btn btn-danger btn-sm">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="6" class="text-center">
+                                        No Tasks Found
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="text-end mt-3">
+                    <a href="/admin" class="btn btn-secondary">
+                        Add More Tasks
+                    </a>
+                    <a href="/success" class="btn btn-success">
+                        Save
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <%- include('../layout/footer.ejs') %>
+</body>
+</html>
